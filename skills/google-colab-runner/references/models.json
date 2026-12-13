@@ -1266,8 +1266,13 @@
    "loaders": [
     "CLIPLoader.clip_name"
    ],
-   "license": "unknown: read the model card before use",
-   "url": null
+   "license": "apache-2.0 (Qwen3 base; confirm on the model card)",
+   "url": "https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/text_encoders/qwen_3_4b_fp8_mixed.safetensors",
+   "repo": "Comfy-Org/z_image_turbo",
+   "path": "split_files/text_encoders/qwen_3_4b_fp8_mixed.safetensors",
+   "revision": "main",
+   "bytes": 5631994051,
+   "gated": false
   },
   "qwen_3_8b_fp8mixed.safetensors": {
    "dir": "text_encoders",
@@ -1545,8 +1550,12 @@
    "loaders": [
     "CLIPLoader.clip_name"
    ],
-   "license": "unknown: read the model card before use",
-   "url": null
+   "license": "apache-2.0 (T5; confirm on the model card)",
+   "url": "https://huggingface.co/Comfy-Org/t5-base/resolve/main/t5-base.safetensors",
+   "repo": "Comfy-Org/t5-base",
+   "path": "t5-base.safetensors",
+   "revision": "main",
+   "gated": false
   },
   "t5gemma_b_b_ul2.safetensors": {
    "dir": "text_encoders",
