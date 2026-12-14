@@ -1551,8 +1551,8 @@
     "CLIPLoader.clip_name"
    ],
    "license": "apache-2.0 (T5; confirm on the model card)",
-   "url": "https://huggingface.co/Comfy-Org/t5-base/resolve/main/t5-base.safetensors",
-   "repo": "Comfy-Org/t5-base",
+   "url": "https://huggingface.co/ComfyUI-Wiki/t5-base/resolve/main/t5-base.safetensors",
+   "repo": "ComfyUI-Wiki/t5-base",
    "path": "t5-base.safetensors",
    "revision": "main",
    "gated": false
