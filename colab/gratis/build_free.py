@@ -114,7 +114,9 @@ Descarga de modelos: unos {gb:.0f} GB más la voz de Chatterbox. Revisa las lice
 """)
 c1 = src(cells[1]).replace('BUNDLE = "lighthouse-short-google-colab"', f'BUNDLE = "{BUNDLE}"')
 c1 = re.sub(r'TIER = "auto".*\n', 'TIER = "draft"\n', c1)
-c1 = re.sub(r"MAX_SESSION_MINUTES = \d+", "MAX_SESSION_MINUTES = 100", c1)
+c1 = re.sub(r"MAX_SESSION_MINUTES = \d+", "MAX_SESSION_MINUTES = 150", c1)
+c1 = re.sub(r"IDLE_MINUTES = \d+", "IDLE_MINUTES = 60", c1)
+c1 = c1.replace('OUTPUT = "drive"', 'OUTPUT = "zip"')
 c1 = c1.replace('MODE = "package"  #@param ["package", "orchestrate"]', 'MODE = "package"')
 c1 = re.sub(r'TUNNEL = .*\n', 'TUNNEL = "none"\n', c1)
 c1 = re.sub(r"#@markdown `package`.*\n", "", c1)
@@ -155,9 +157,16 @@ if z and OUTPUT == "zip":
 print("salidas:", z)
 """)
 setsrc(cells[10], """#@title 10. Apagar el entorno (libera la GPU)
-from google.colab import runtime
-runtime.unassign()
+#@markdown No se apaga sola: así el video no se pierde si la página se desconecta.
+#@markdown Cuando lo tengas descargado, cambia APAGAR a True y ejecuta esta celda.
+APAGAR = False  #@param {type:"boolean"}
+if APAGAR:
+    from google.colab import runtime; runtime.unassign()
+else:
+    print("Entorno activo; el vigilante lo libera tras 60 min sin uso.")
 """)
+for c in cells[1:10]:
+    c.setdefault("metadata", {})
 nb.setdefault("metadata", {}).setdefault("colab", {})["name"] = f"{NAME}.ipynb"
 nb["metadata"].setdefault("accelerator", "GPU")
 nb["metadata"]["colab"]["gpuType"] = "T4"
