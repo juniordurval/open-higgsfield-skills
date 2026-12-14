@@ -10,7 +10,13 @@ Copia privada de [mojomast/open-higgsfield-skills](https://github.com/mojomast/o
    - https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy
 3. **Crea un token de lectura** en https://huggingface.co/settings/tokens/new?tokenType=read y cópialo.
 
-## Generar el video de prueba
+## Versión gratuita (GPU T4) — empieza por aquí
+
+`colab/faro-gratis.ipynb` cabe en la T4 gratuita. Genera las imágenes, la narración en español, la música y los efectos, y monta un video de 30 s con movimiento de cámara y subtítulos. Descarga unos 15 GB y tarda de 30 a 45 min. El resultado queda en **Mi unidad → faro-gratis**.
+Súbelo en Colab con *Archivo → Subir cuaderno*, elige la GPU T4, guarda el secreto `HF_TOKEN` y ejecuta todo.
+Para regenerarlo: `python3 colab/gratis/build_free.py <bundle de google-colab-runner> <salida>`.
+
+## Generar el video de prueba (versión completa, requiere GPU L4 de pago)
 
 Es un corto de 30 s sobre una farera que encuentra un mensaje en una botella.
 
