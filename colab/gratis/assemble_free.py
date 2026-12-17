@@ -8,7 +8,6 @@ import argparse, json, os, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FPS = 24
-W, H = 1920, 1080
 XF = 0.5  # duración de cada fundido
 
 
@@ -49,6 +48,8 @@ def main():
     p.add_argument("--final", required=True)
     a = p.parse_args()
     plan = json.load(open(os.path.join(HERE, "assembly_plan.json")))
+    global W, H
+    W, H = plan.get("w", 1920), plan.get("h", 1080)
     state = json.load(open(os.path.join(a.out, "state.json")))
     os.makedirs(a.final, exist_ok=True)
 
@@ -75,7 +76,7 @@ def main():
         z, x, y = motion(s["camera"], frames)
         out = os.path.join(a.final, f"{s['id']}.mp4")
         if still:
-            vf = (f"scale=2560:1440:flags=lanczos,zoompan=z='{z}':x='{x}':y='{y}':d={frames}:s={W}x{H}:fps={FPS},"
+            vf = (f"scale={W*4//3}:{H*4//3}:flags=lanczos,zoompan=z='{z}':x='{x}':y='{y}':d={frames}:s={W}x{H}:fps={FPS},"
                   f"format=yuv420p")
             run(["ffmpeg", "-y", "-loglevel", "error", "-i", still, "-vf", vf, "-frames:v", str(frames),
                  "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", out])
@@ -95,6 +96,9 @@ def main():
         limit = (min(nxt) - 0.15 if nxt else total) - start  # una frase no pisa a la siguiente
         d = min(d, limit)
         voice.append((f, start, d)); cues.append((start, min(start + d + 0.2, start + limit, total), v["text"]))
+    for c in plan.get("texts", []):
+        cues.append((c["start"], c["end"], "{\\an8}" + c["text"]))
+    cues.sort()
     srt = os.path.join(a.final, "subtitulos.srt")
     with open(srt, "w", encoding="utf-8") as fh:
         for k, (t0, t1, txt) in enumerate(cues, 1):
@@ -110,7 +114,7 @@ def main():
         lab = f"[v{i}]"
         fc.append(f"{prev}[{i}:v]xfade=transition=fade:duration={XF}:offset={off:.3f}{lab}")
         prev = lab
-    style = "FontName=DejaVu Sans,FontSize=20,Outline=2,Shadow=0,MarginV=40"
+    style = plan.get("sub_style", "FontName=DejaVu Sans,FontSize=20,Outline=2,Shadow=0,MarginV=40")
     fc.append(f"{prev}subtitles={srt}:force_style='{style}',fade=t=in:st=0:d=0.8,fade=t=out:st={total - 1.2}:d=1.2[vout]"
               if cues else f"{prev}fade=t=in:st=0:d=0.8,fade=t=out:st={total - 1.2}:d=1.2[vout]")
     silent = os.path.join(a.final, "video_sin_audio.mp4")
